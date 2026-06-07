@@ -1,0 +1,10 @@
+#!/usr/bin/env bash
+# Local lightweight mvn launcher — uses the .maven apache distribution installed by scripts/install-maven.sh
+set -euo pipefail
+DIR="$(cd "$(dirname "$0")" && pwd)"
+MAVEN_HOME="$(ls -d "$DIR/.maven/apache-maven-"* 2>/dev/null | head -n 1 || true)"
+if [ -z "$MAVEN_HOME" ]; then
+  echo "Local Maven not found. Run './scripts/install-maven.sh' to install it." >&2
+  exit 1
+fi
+exec "$MAVEN_HOME/bin/mvn" "$@"
